@@ -1,0 +1,33 @@
+[package]
+name = "dtvfs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Read-only DirecTV DVR disk toolkit (library, dtv CLI, and dtv-ui)"
+license = "MIT"
+repository = "https://github.com/julerobb1/dtvfs"
+readme = "README.md"
+keywords = ["directv", "dvr", "forensics", "xfs", "mbr"]
+categories = ["command-line-utilities"]
+default-run = "dtv"
+
+[features]
+default = []
+ui = ["dep:eframe"]
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+eframe = { version = "0.29.1", optional = true }
+
+[[bin]]
+name = "dtv"
+path = "src/bin/dtv.rs"
+
+[[bin]]
+name = "dtv-ui"
+path = "src/bin/dtv-ui.rs"
+required-features = ["ui"]
+
+[lib]
+name = "dtvfs"
+path = "src/lib.rs"
