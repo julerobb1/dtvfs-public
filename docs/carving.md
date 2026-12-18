@@ -56,8 +56,8 @@ You *can* point `dtv` at `\\.\PhysicalDriveN` (Administrator, read-only). Prefer
 Requires **Rust 1.85+** (`rustup update stable`).
 
 ```bash
-git clone https://github.com/julerobb1/dtvfs.git
-cd dtvfs
+git clone https://github.com/julerobb1/dtvfs-public.git
+cd dtvfs-public
 cargo build --release
 cargo test
 ```
